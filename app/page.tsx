@@ -1,4 +1,4 @@
-import UploadPanel from "@/components/UploadPanel";
+import UploadPanel from "./UploadPanel";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function Home() {
