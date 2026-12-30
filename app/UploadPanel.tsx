@@ -11,7 +11,7 @@ export default function UploadPanel() {
     setBusy(true); setMessage("");
     const body = new FormData(); body.append("file",file); body.append("chapter",chapter);
     try {
-      const res = await fetch("/api/resources",{method:"POST",body});
+      const res = await fetch("/api/upload",{method:"POST",body});
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Upload failed");
       setMessage("Uploaded successfully. Resource ID: "+data.id);
