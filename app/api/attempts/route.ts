@@ -50,3 +50,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: e.message || "Could not save attempt." }, { status: 500 });
   }
 }
+
+export async function DELETE() {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return NextResponse.json({ error: "Sign in to clear synced attempts." }, { status: 401 });
+    const { error } = await supabase.from("test_attempts").delete().eq("owner_id", user.id);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ cleared: true });
+  } catch (e: any) {
+    return NextResponse.json({ error: e.message || "Could not clear attempt history." }, { status: 500 });
+  }
+}
