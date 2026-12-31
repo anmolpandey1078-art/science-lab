@@ -28,6 +28,6 @@ export default async function Home() {
       {setupError ? <p className="notice">{setupError}</p> : files.length===0 ? <p className="muted">No resources uploaded yet.</p> :
       <ul className="list">{files.map(f=><li key={f.id}><b>{f.file_name}</b><div className="muted"><small>{f.subject || "Other"} · {f.chapter || "Topic not assigned"} · {f.status}</small></div></li>)}</ul>}
     </section>
-    <p className="muted"><small>AI extraction is a draft: verify every question against its source. Scanned-document OCR and a cross-device mastery dashboard are not yet available.</small></p>
+    <p className="muted"><small>AI extraction is a draft: verify every question against its source. Scanned-document OCR is not yet available. Mastery and revision history are stored on this device only.</small></p>
   </main>;
 }
