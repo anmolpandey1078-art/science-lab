@@ -277,3 +277,47 @@ html[data-theme="dark"] .quickStrip>div,html[data-theme="dark"] .stepCard,html[d
 .previewPill{background:#ccebd9;color:#145b3b}
 .previewQuestion{background:#e8edfa}
 .quickStrip>div{border-color:#cbd5ea}
+
+
+/* Minimal white canvas with very subtle decorative colour */
+body{
+ background-color:#fff;
+ background-image:
+  radial-gradient(ellipse at 4% 8%,rgba(81,111,197,.075) 0,rgba(81,111,197,0) 27%),
+  radial-gradient(ellipse at 96% 34%,rgba(190,68,113,.055) 0,rgba(190,68,113,0) 25%),
+  radial-gradient(ellipse at 18% 88%,rgba(204,145,42,.055) 0,rgba(204,145,42,0) 24%);
+ background-attachment:fixed;
+}
+/* Strong, saturated versions of the existing blue, gold and pink */
+.hero{background:#536dbb;color:#fff}
+.hero h1{color:#fff}
+.hero h1 span{color:#ffd36a}
+.heroLead{color:#eef2ff}
+.eyebrow,.sectionKicker{color:#e6ebff}
+.heroStamp{color:#e2e8ff}
+.heroStamp b{color:#fff}
+.visualGlow{background:#8298db}
+.stepBlue{background:#526fc4;color:#fff}
+.stepYellow{background:#bd8124;color:#fff}
+.stepPink{background:#b83f70;color:#fff}
+.stepCard p,.stepFoot,.stepNumber{color:#fff}
+.stepCard h3{color:#fff}
+.blueIcon{background:#526fc4;color:#fff}
+.yellowIcon{background:#bd8124;color:#fff}
+.pinkIcon{background:#b83f70;color:#fff}
+.noteIcon{background:#bd8124;color:#fff}
+.quickStrip>div{border-color:#e4e8f1;background:rgba(255,255,255,.94)}
+.hero{box-shadow:0 8px 0 #263b78,0 18px 42px rgba(24,39,79,.13)}
+.stepCard{box-shadow:0 6px 0 #182747,0 12px 24px rgba(24,39,79,.10)}
+@media(prefers-reduced-motion:no-preference){
+ .stepCard,.quickStrip>div{transition:transform .2s ease,box-shadow .2s ease}
+ .stepCard:hover{transform:translateY(-3px);box-shadow:0 9px 0 #182747,0 18px 30px rgba(24,39,79,.14)}
+}
+html[data-theme="dark"] body{background-color:#0b1020;background-image:none}
+html[data-theme="dark"] .hero{background:radial-gradient(circle at 78% 18%,#38206d 0,transparent 34%),linear-gradient(125deg,#151d3b,#20204b 58%,#302064);color:#fff}
+html[data-theme="dark"] .hero h1{color:#fff}
+html[data-theme="dark"] .hero h1 span{color:#ffd36a}
+html[data-theme="dark"] .heroLead{color:#eef2ff}
+html[data-theme="dark"] .stepBlue{background:#202d55}
+html[data-theme="dark"] .stepYellow{background:#3b3048}
+html[data-theme="dark"] .stepPink{background:#3b263f}
