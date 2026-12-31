@@ -7,14 +7,16 @@ A mobile-first, multi-subject study workspace inspired by interactive exam-pract
 - Extract selectable text on the server.
 - AI-assisted extraction of question drafts from the uploaded material only.
 - Review each draft against the original source; verify or reject it.
-- Generate tests exclusively from verified questions belonging to the selected resource.
+- Upload several source documents together and combine selected documents in one test.
+- Correct extracted question wording, then verify or reject it against the original document.
+- Generate full-coverage tests from every verified question in the selected sources by default; shorter tests are optional. No outside or newly invented questions are added to a test.
 - Write and submit answers in the test interface.
-- Evaluate answers using the extracted text of that same uploaded resource as the exclusive reference.
+- Evaluate answers using only the extracted text of the uploaded sources that supplied the test questions.
 - Award marks when the source specifies marks; otherwise provide qualitative feedback without inventing a score.
 
 ## Important limitations
 - Scanned/image-only PDFs need OCR, not implemented yet.
-- Question wording/page details cannot yet be edited in the review screen.
+- Source page and marks metadata cannot yet be edited in the review screen; question wording can be corrected.
 - Test attempts and mastery history are not yet saved across sessions.
 - No timed mode, topic coverage dashboard, spaced-revision scheduler, or account sign-in yet.
 - Extraction and evaluation are AI-assisted and can make mistakes. Verify every question against its source. Feedback is not an official CBSE marking scheme.
