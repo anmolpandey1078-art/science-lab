@@ -6,7 +6,8 @@ export async function POST(req: Request) {
  try {
   const form=await req.formData();
   const file=form.get("file");
-  const chapter=String(form.get("chapter")||"Not assigned");
+  const chapter=String(form.get("chapter")||"");
+  const subject=String(form.get("subject")||"Other");
   if(!(file instanceof File))return NextResponse.json({error:"Choose a PDF or Word document first."},{status:400});
   const lower=file.name.toLowerCase();
   const isPdf=lower.endsWith(".pdf")||file.type==="application/pdf";
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
   const contentType=isPdf?"application/pdf":"application/vnd.openxmlformats-officedocument.wordprocessingml.document";
   const {error:storageError}=await supabase.storage.from("science-resources").upload(path,bytes,{contentType,upsert:false});
   if(storageError)return NextResponse.json({error:storageError.message},{status:500});
-  const {data,error:dbError}=await supabase.from("resources").insert({id,file_name:file.name,storage_path:path,chapter,status:"uploaded"}).select("id").single();
+  const {data,error:dbError}=await supabase.from("resources").insert({id,file_name:file.name,storage_path:path,chapter,subject,status:"uploaded"}).select("id").single();
   if(dbError){await supabase.storage.from("science-resources").remove([path]);return NextResponse.json({error:dbError.message},{status:500});}
   return NextResponse.json({id:data.id});
  }catch(e:any){return NextResponse.json({error:e.message||"Upload failed."},{status:500});}
