@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
     const path = `${id}/${safeName}`;
     const bytes = new Uint8Array(await file.arrayBuffer());
-    const {error:storageError} = await supabase.storage.from("science-resources").upload(path,bytes,{contentType:"application/pdf",upsert:false});
+    const {error:storageError} = await supabase.storage.from("science-resources").upload(path,bytes,{contentType:isPdf?"application/pdf":"application/vnd.openxmlformats-officedocument.wordprocessingml.document",upsert:false});
     if (storageError) return NextResponse.json({error:storageError.message},{status:500});
     const {data,error:dbError} = await supabase.from("resources").insert({id,file_name:file.name,storage_path:path,chapter,status:"uploaded"}).select("id").single();
     if (dbError) {
