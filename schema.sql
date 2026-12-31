@@ -1,6 +1,7 @@
--- Run in the Supabase SQL editor.
+-- Run this complete script in the Supabase SQL editor.
 create table if not exists public.resources (
  id uuid primary key,
+ owner_id uuid references auth.users(id) on delete cascade,
  file_name text not null,
  storage_path text not null unique,
  chapter text not null default '',
@@ -9,6 +10,7 @@ create table if not exists public.resources (
  status text not null default 'uploaded' check(status in ('uploaded','processing','needs_review','verified','failed')),
  created_at timestamptz not null default now()
 );
+alter table public.resources add column if not exists owner_id uuid references auth.users(id) on delete cascade;
 alter table public.resources add column if not exists source_text text;
 alter table public.resources add column if not exists subject text not null default 'Other';
 create table if not exists public.questions (
@@ -27,15 +29,18 @@ alter table public.resources enable row level security;
 alter table public.questions enable row level security;
 drop policy if exists "prototype resources access" on public.resources;
 drop policy if exists "prototype questions access" on public.questions;
--- Single-user prototype only. Replace these policies with owner-scoped Auth policies before public use.
-create policy "prototype resources access" on public.resources for all using(true) with check(true);
-create policy "prototype questions access" on public.questions for all using(true) with check(true);
+drop policy if exists "owners manage own resources" on public.resources;
+drop policy if exists "owners manage own questions" on public.questions;
+create policy "owners manage own resources" on public.resources for all
+using (auth.uid() = owner_id) with check (auth.uid() = owner_id);
+create policy "owners manage own questions" on public.questions for all
+using (exists(select 1 from public.resources r where r.id=questions.resource_id and r.owner_id=auth.uid()))
+with check (exists(select 1 from public.resources r where r.id=questions.resource_id and r.owner_id=auth.uid()));
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('science-resources','science-resources',false,26214400,array['application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
-on conflict(id) do update set allowed_mime_types=excluded.allowed_mime_types,file_size_limit=excluded.file_size_limit;
-
--- Prototype-only storage access. Replace with owner-scoped policies before public deployment.
+on conflict(id) do update set public=false,allowed_mime_types=excluded.allowed_mime_types,file_size_limit=excluded.file_size_limit;
 drop policy if exists "prototype storage access" on storage.objects;
-create policy "prototype storage access" on storage.objects for all
-using (bucket_id = 'science-resources')
-with check (bucket_id = 'science-resources');
+drop policy if exists "owners manage own study files" on storage.objects;
+create policy "owners manage own study files" on storage.objects for all
+using (bucket_id='science-resources' and (storage.foldername(name))[1]=auth.uid()::text)
+with check (bucket_id='science-resources' and (storage.foldername(name))[1]=auth.uid()::text);
