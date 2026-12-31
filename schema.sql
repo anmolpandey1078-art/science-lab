@@ -3,12 +3,14 @@ create table if not exists public.resources (
  id uuid primary key,
  file_name text not null,
  storage_path text not null unique,
- chapter text not null default 'Not assigned',
+ chapter text not null default '',
+ subject text not null default 'Other',
  source_text text,
  status text not null default 'uploaded' check(status in ('uploaded','processing','needs_review','verified','failed')),
  created_at timestamptz not null default now()
 );
 alter table public.resources add column if not exists source_text text;
+alter table public.resources add column if not exists subject text not null default 'Other';
 create table if not exists public.questions (
  id uuid primary key default gen_random_uuid(),
  resource_id uuid not null references public.resources(id) on delete cascade,
