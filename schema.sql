@@ -1,4 +1,4 @@
--- Run in the Supabase SQL editor.
+-- Run in the Supabase SQL editor.\nalter table public.resources add column if not exists source_text text;
 create table if not exists public.resources (
   id uuid primary key,
   file_name text not null,
