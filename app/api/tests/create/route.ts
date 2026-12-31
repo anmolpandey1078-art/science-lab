@@ -9,8 +9,6 @@ export async function POST(req:Request){
   const count=all?Number.MAX_SAFE_INTEGER:Number(body.count);
   if(!resourceIds.length||resourceIds.length>50||!Number.isInteger(count)||count<1||(!all&&count>500))return NextResponse.json({error:"Select at least one source and choose a valid test size."},{status:400});
   const supabase=await createClient();
-  const {data:{user}}=await supabase.auth.getUser();
-  if(!user)return NextResponse.json({error:"Sign in to create tests."},{status:401});
   const {data,error}=await supabase.from("questions").select("id,resource_id,exact_text,source_page,marks,question_type").in("resource_id",resourceIds).eq("extraction_status","verified");
   if(error)return NextResponse.json({error:error.message},{status:500});
   const pool=data??[];
