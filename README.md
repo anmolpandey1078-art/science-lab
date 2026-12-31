@@ -18,11 +18,15 @@ A mobile-first, multi-subject study workspace inspired by interactive exam-pract
 - Scanned/image-only PDFs need OCR, not implemented yet.
 - Source page and marks metadata cannot yet be edited in the review screen; question wording can be corrected.
 - Test attempts and mastery history are not yet saved across sessions.
-- No timed mode, topic coverage dashboard, spaced-revision scheduler, or account sign-in yet.
+- No timed mode, topic coverage dashboard, or spaced-revision scheduler yet.
 - Extraction and evaluation are AI-assisted and can make mistakes. Verify every question against its source. Feedback is not an official CBSE marking scheme.
 
 ## Supabase setup
-Run `schema.sql` in the Supabase SQL editor. The SQL creates the resource/question tables and a private storage bucket. The current permissive database policies are only suitable for a private single-user prototype; do not expose this project publicly until owner-scoped authentication and storage policies are implemented.
+1. Create a Supabase project.
+2. Run the complete `schema.sql` in the Supabase SQL editor. It creates the resource/question tables, private storage bucket, and owner-scoped database/storage policies.
+3. In Supabase Authentication → Providers, enable Email. Configure the site URL and allowed redirect URLs for your deployed domain and localhost during development.
+4. Create an account from the Study Lab sign-in page. Each account can access only its own uploaded documents and questions.
+5. Older prototype resources without an `owner_id` will not appear under the secure policies; re-upload those source files after signing in.
 
 ## Environment variables
 Configure these in Vercel Project Settings → Environment Variables or in local `.env.local`:
@@ -34,7 +38,7 @@ OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4o-mini
 ```
 
-Keep the OpenAI key server-side and never commit real credentials.
+Keep the OpenAI key server-side and never commit real credentials. The app requires a Supabase project and an OpenAI API key for extraction and answer evaluation.
 
 ## Local development
 Use Node.js 20+, then run:
