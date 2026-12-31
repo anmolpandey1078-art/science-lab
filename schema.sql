@@ -33,3 +33,9 @@ create policy "prototype questions access" on public.questions for all using(tru
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('science-resources','science-resources',false,26214400,array['application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
 on conflict(id) do update set allowed_mime_types=excluded.allowed_mime_types,file_size_limit=excluded.file_size_limit;
+
+-- Prototype-only storage access. Replace with owner-scoped policies before public deployment.
+drop policy if exists "prototype storage access" on storage.objects;
+create policy "prototype storage access" on storage.objects for all
+using (bucket_id = 'science-resources')
+with check (bucket_id = 'science-resources');
