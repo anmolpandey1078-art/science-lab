@@ -10,9 +10,7 @@ export async function POST(_req:Request,{params}:{params:Promise<{id:string}>}){
   if(!process.env.OPENAI_API_KEY)return NextResponse.json({error:"OPENAI_API_KEY is missing from the deployment environment."},{status:503});
   const {id}=await params;
   const supabase=await createClient();
-  const {data:{user}}=await supabase.auth.getUser();
-  if(!user)return NextResponse.json({error:"Sign in to process your sources."},{status:401});
-  const {data:resource,error}=await supabase.from("resources").select("id,file_name,storage_path").eq("id",id).eq("owner_id",user.id).single();
+  const {data:resource,error}=await supabase.from("resources").select("id,file_name,storage_path").eq("id",id).single();
   if(error||!resource)return NextResponse.json({error:"Resource not found."},{status:404});
   const {data:blob,error:downloadError}=await supabase.storage.from("science-resources").download(resource.storage_path);
   if(downloadError||!blob)return NextResponse.json({error:downloadError?.message||"Could not read source document."},{status:500});
