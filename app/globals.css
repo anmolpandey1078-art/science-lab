@@ -134,3 +134,79 @@ body{background:#f7f8fc;color:#17233f;font-family:Inter,ui-sans-serif,system-ui,
  .metaEdit .smallBtn{width:100%}
  .questionDraft{padding:12px}
 }
+
+
+/* Persistent light/dark theme switch */
+.themeToggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:9px 13px;border:1px solid #cbd4ee;border-radius:999px;background:#fff;color:#263b7d;font:800 11px/1 inherit;cursor:pointer;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s}
+.themeToggle:hover{background:#f0f3ff;transform:translateY(-1px)}
+.themeToggle>span:first-child{font-size:17px;line-height:1}
+html[data-theme="dark"] body{background:#0b1020;color:#eef1ff}
+html[data-theme="dark"] .brandLink{color:#f2f3ff}
+html[data-theme="dark"] .brandMark{background:#7547ed;box-shadow:0 4px 0 #43228f}
+html[data-theme="dark"] .topNav{color:#b7bfda}
+html[data-theme="dark"] .topNav .navCta{background:#171d39;border-color:#8c72ff;color:#dcd4ff}
+html[data-theme="dark"] .themeToggle{background:#1a2040;border-color:#51458b;color:#eeeaff}
+html[data-theme="dark"] .themeToggle:hover{background:#252c53}
+html[data-theme="dark"] .hero{background:radial-gradient(circle at 78% 18%,#38206d 0,transparent 34%),linear-gradient(125deg,#151d3b,#20204b 58%,#302064);border-color:#55418d;box-shadow:0 7px 0 #080c1b}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .sectionKicker{color:#b8a9ff}
+html[data-theme="dark"] .hero h1{color:#f7f5ff}
+html[data-theme="dark"] .hero h1 span,html[data-theme="dark"] .sectionHeading h2 span{color:#a98aff}
+html[data-theme="dark"] .heroLead{color:#c6cce2}
+html[data-theme="dark"] .textCta{color:#dedaff}
+html[data-theme="dark"] .trustLine{color:#b5bfd9}
+html[data-theme="dark"] .visualGlow{background:#5135a0;opacity:.42}
+html[data-theme="dark"] .previewCard,html[data-theme="dark"] .floatingNote{background:#202747;border-color:#6252a2;color:#f4f2ff;box-shadow:5px 6px 0 #090d20}
+html[data-theme="dark"] .previewSub,html[data-theme="dark"] .previewBottom,html[data-theme="dark"] .floatingNote small{color:#aeb8d4}
+html[data-theme="dark"] .previewQuestion{background:#151d38;color:#f1f2ff}
+html[data-theme="dark"] .previewAnswer{border-color:#59658d;color:#aeb8d4}
+html[data-theme="dark"] .previewProgress{background:#343b5d}
+html[data-theme="dark"] .heroStamp,html[data-theme="dark"] .scribble{color:#c4c9e2}
+html[data-theme="dark"] .heroStamp b{color:#c2adff}
+html[data-theme="dark"] .quickStrip>div,html[data-theme="dark"] .librarySummary,html[data-theme="dark"] .workspaceWrap>.panel{background:#151d35;border-color:#303b60;color:#f0f2ff;box-shadow:0 5px 18px #0003}
+html[data-theme="dark"] .quickStrip b,html[data-theme="dark"] .librarySummary h2,html[data-theme="dark"] .workspaceWrap h3{color:#f1f2ff}
+html[data-theme="dark"] .quickStrip small,html[data-theme="dark"] .sectionHeading>p,html[data-theme="dark"] .librarySubjects{color:#aeb9d4}
+html[data-theme="dark"] .sectionHeading h2,html[data-theme="dark"] .workspaceIntro h2{color:#f3f4ff}
+html[data-theme="dark"] .stepCard{border-color:#454b7a;box-shadow:0 5px 0 #080c1b}
+html[data-theme="dark"] .stepBlue{background:#202d55}
+html[data-theme="dark"] .stepYellow{background:#3b3048}
+html[data-theme="dark"] .stepPink{background:#3b263f}
+html[data-theme="dark"] .stepNumber,html[data-theme="dark"] .stepCard p,html[data-theme="dark"] .stepFoot{color:#c0c8e0}
+html[data-theme="dark"] .stepCard h3{color:#f6f4ff}
+html[data-theme="dark"] .stepEmoji{background:#171f3b;border-color:#68709a}
+html[data-theme="dark"] .workspaceIntro{background:linear-gradient(110deg,#24205a,#34216c);border:1px solid #59439a}
+html[data-theme="dark"] .workspaceIntro p{color:#c9c5e6}
+html[data-theme="dark"] .libraryCount{background:#292653;color:#d4caff}
+html[data-theme="dark"] .emptyLibrary{background:#111a31;border-color:#4a5680}
+html[data-theme="dark"] .emptyLibrary b{color:#eef1ff}
+html[data-theme="dark"] .emptyLibrary small{color:#aeb9d4}
+html[data-theme="dark"] .libraryChip{background:#19223d;border-color:#344263}
+html[data-theme="dark"] .libraryChip b{color:#eef1ff}
+html[data-theme="dark"] .libraryChip small{color:#aab5d0}
+html[data-theme="dark"] .workspaceWrap>.panel>h2{color:#f5f3ff}
+html[data-theme="dark"] .workspaceWrap .muted{color:#aab6d1}
+html[data-theme="dark"] .workspaceWrap label{color:#d8def3}
+html[data-theme="dark"] .workspaceWrap .input{background:#10182d;border-color:#465477;color:#f0f2ff}
+html[data-theme="dark"] .workspaceWrap input[type=file].input{background:#111b34;border-color:#5c65a0}
+html[data-theme="dark"] .workspaceWrap input[type=file]::file-selector-button{background:#302b60;color:#ded7ff}
+html[data-theme="dark"] .libraryBlock,html[data-theme="dark"] .questionDrafts,html[data-theme="dark"] .testBuilder,html[data-theme="dark"] .historyBlock,html[data-theme="dark"] .evaluationResults{background:#111a31;border-color:#344263}
+html[data-theme="dark"] .questionDraft{background:#19223d;border-color:#354466;color:#edf0ff}
+html[data-theme="dark"] .questionDraft> b{color:#b7a1ff}
+html[data-theme="dark"] .sourceCheck{background:#19223d;border-color:#354466;color:#edf0ff}
+html[data-theme="dark"] .sourceCheck b{color:#edf0ff}
+html[data-theme="dark"] .sourceCheck small{color:#aab5d0}
+html[data-theme="dark"] .sourceCheck:has(input:checked){background:#292653;border-color:#8c72ff}
+html[data-theme="dark"] .smallBtn{background:#302b60;border-color:#6355a0;color:#e6e0ff}
+html[data-theme="dark"] .smallBtn:hover{background:#3b3476}
+html[data-theme="dark"] .smallBtn.secondary{background:#293149;border-color:#46516d;color:#d0d7e9}
+html[data-theme="dark"] .testBuilder{background:#1b2142;border-color:#45427c}
+html[data-theme="dark"] .evaluationResults{background:#142b2b;border-color:#285b53}
+html[data-theme="dark"] .evaluationResults .questionDraft{border-left-color:#42c5a0}
+html[data-theme="dark"] .statsGrid .tile{background:#1a2440;border-color:#354466}
+html[data-theme="dark"] .statsGrid .tile b{color:#b8a0ff}
+html[data-theme="dark"] .statsGrid .tile small{color:#aab5d0}
+html[data-theme="dark"] .workspaceWrap .notice{background:#222a4b;border-color:#46558a;color:#dce4ff}
+html[data-theme="dark"] .workspaceWrap .list{color:#d5dcf2}
+html[data-theme="dark"] .siteFooter{border-color:#303b60}
+html[data-theme="dark"] .siteFooter>span,html[data-theme="dark"] .publicNotice{color:#8793b2}
+html[data-theme="dark"] .siteFooter>a:last-child{color:#b8a5ff}
+@media(max-width:760px){.themeToggle{padding:8px 10px;font-size:10px;min-height:35px}.themeToggle>span:first-child{font-size:15px}}
