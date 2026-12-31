@@ -19,7 +19,9 @@ export async function POST(_req:Request,{params}:{params:Promise<{id:string}>}){
   const bytes=Buffer.from(await blob.arrayBuffer());
   const isDocx=resource.file_name.toLowerCase().endsWith(".docx");
   const extracted=isDocx?(await mammoth.extractRawText({buffer:bytes})).value:(await pdf(bytes)).text;
-  const sourceText=extracted.trim().slice(0,90000);
+  const fullText=extracted.trim();
+  if(fullText.length>90000)return NextResponse.json({error:"This document is too long for one extraction pass. Split it into smaller chapter or section files so no pages are silently skipped."},{status:413});
+  const sourceText=fullText;
   if(sourceText.length<80)return NextResponse.json({error:"This file has too little selectable text. Scanned or image-only documents need OCR, which is not enabled yet."},{status:422});
   const openai=new OpenAI({apiKey:process.env.OPENAI_API_KEY});
   const completion=await openai.chat.completions.create({
