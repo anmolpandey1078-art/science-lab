@@ -21,7 +21,7 @@ export default async function Home() {
       <div className="tile"><div className="muted">02 · Extraction</div><h2>Exact-question drafts</h2><p className="muted">Keep wording, options and marks, with page references.</p></div>
       <div className="tile"><div className="muted">03 · Practice</div><h2>Tests and marking</h2><p className="muted">Build source-only tests, write answers and get source-grounded feedback.</p></div>
     </div>
-    <UploadPanel />
+    <UploadPanel initialResources={files} />
     <section className="panel"><h2>Uploaded resources</h2>
       {setupError ? <p className="notice">{setupError}</p> : files.length===0 ? <p className="muted">No resources uploaded yet.</p> :
       <ul className="list">{files.map(f=><li key={f.id}><b>{f.file_name}</b><div className="muted"><small>{f.subject || "Other"} · {f.chapter || "Topic not assigned"} · {f.status}</small></div></li>)}</ul>}
