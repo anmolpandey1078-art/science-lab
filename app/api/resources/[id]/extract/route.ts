@@ -18,7 +18,7 @@ export async function POST(_req:Request,{params}:{params:Promise<{id:string}>}){
   const isDocx=resource.file_name.toLowerCase().endsWith(".docx");
   const extracted=isDocx?(await mammoth.extractRawText({buffer:bytes})).value:(await pdf(bytes)).text;
   const sourceText=extracted.trim().slice(0,90000);
-  if(sourceText.length<80)return NextResponse.json({error:"This file has too little selectable text. Scanned PDFs need OCR, which is not enabled yet."},{status:422});
+  if(sourceText.length<80)return NextResponse.json({error:"This file has too little selectable text. Scanned or image-only documents need OCR, which is not enabled yet."},{status:422});
   const openai=new OpenAI({apiKey:process.env.OPENAI_API_KEY});
   const completion=await openai.chat.completions.create({
    model:process.env.OPENAI_MODEL||"gpt-4o-mini",
