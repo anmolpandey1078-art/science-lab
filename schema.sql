@@ -1,9 +1,9 @@
--- Run in the Supabase SQL editor.\nalter table public.resources add column if not exists source_text text;
-create table if not exists public.resources (
+-- Run in the Supabase SQL editor.\ncreate table if not exists public.resources (
   id uuid primary key,
   file_name text not null,
   storage_path text not null unique,
   chapter text not null default 'Not assigned',
+  source_text text,
   status text not null default 'uploaded'
     check (status in ('uploaded','processing','needs_review','verified','failed')),
   created_at timestamptz not null default now()
