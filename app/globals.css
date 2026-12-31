@@ -11,3 +11,5 @@
 .libraryBlock{border-top:1px solid #e7eaf0;margin-top:20px;padding-top:16px}.sourceChecks{display:grid;gap:8px;margin:12px 0 16px}.sourceCheck{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid #e3e7ef;border-radius:10px;cursor:pointer}.sourceCheck input{margin-top:4px}.sourceCheck span{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.sourceCheck small{color:#697386}
 
 .authShell{max-width:520px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:22px}.authForm{background:#fff;border:1px solid #e3e7ef;border-radius:18px;padding:24px;box-shadow:0 8px 30px #1b29400b}.authForm .btn{width:100%;margin-top:8px}.textBtn{border:0;background:transparent;color:#263f91;font-weight:700;padding:14px 0 0;cursor:pointer}.accountBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+.historyBlock{border-top:1px solid #e7eaf0;margin-top:22px;padding-top:16px}.timerReadout{display:inline-block;padding:9px 13px;border-radius:10px;background:#edf2ff;color:#263f91;font-weight:800;font-variant-numeric:tabular-nums}
