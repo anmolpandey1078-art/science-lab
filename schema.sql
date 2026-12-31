@@ -44,3 +44,19 @@ drop policy if exists "owners manage own study files" on storage.objects;
 create policy "owners manage own study files" on storage.objects for all
 using (bucket_id='science-resources' and (storage.foldername(name))[1]=auth.uid()::text)
 with check (bucket_id='science-resources' and (storage.foldername(name))[1]=auth.uid()::text);
+
+
+-- Account-synced evaluated attempts and revision history.
+create table if not exists public.test_attempts (
+ id uuid primary key default gen_random_uuid(),
+ owner_id uuid not null references auth.users(id) on delete cascade,
+ question_count integer not null check(question_count >= 0),
+ answered_count integer not null check(answered_count >= 0 and answered_count <= question_count),
+ results jsonb not null default '[]'::jsonb,
+ created_at timestamptz not null default now()
+);
+alter table public.test_attempts enable row level security;
+drop policy if exists "owners manage own test attempts" on public.test_attempts;
+create policy "owners manage own test attempts" on public.test_attempts for all
+using (auth.uid() = owner_id) with check (auth.uid() = owner_id);
+create index if not exists test_attempts_owner_created_idx on public.test_attempts(owner_id,created_at desc);
