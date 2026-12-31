@@ -210,3 +210,30 @@ html[data-theme="dark"] .siteFooter{border-color:#303b60}
 html[data-theme="dark"] .siteFooter>span,html[data-theme="dark"] .publicNotice{color:#8793b2}
 html[data-theme="dark"] .siteFooter>a:last-child{color:#b8a5ff}
 @media(max-width:760px){.themeToggle{padding:8px 10px;font-size:10px;min-height:35px}.themeToggle>span:first-child{font-size:15px}}
+
+/* Study activity, achievements and question-type timing */
+.timeTypeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.timeTypeGrid>label{margin:0!important;padding:12px;border:1px solid #e1e6f0;border-radius:11px;background:#f8f9ff}
+.timeTypeGrid .input{margin:8px 0 0!important;max-width:none!important}
+.activityCalendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:360px;margin:12px 0}
+.activityDay{aspect-ratio:1;border-radius:5px;background:#e8ebf2;border:1px solid #dfe3ec}
+.activityDay.active{background:#7753dc;border-color:#7753dc;box-shadow:inset 0 0 0 1px #ffffff30}
+.activityLegend{display:flex;align-items:center;gap:6px;margin:0 0 20px;color:#8791a4;font-size:9px}
+.activityLegend i{width:10px;height:10px;border-radius:3px;background:#e8ebf2}
+.activityLegend i.active{background:#7753dc}
+.milestoneGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.milestone{display:flex;flex-direction:column;gap:5px;padding:13px;border:1px solid #e3e7ef;border-radius:11px;background:#fff}
+.milestone b{font-size:11px;color:#344260}.milestone small{font-size:10px;color:#7b879e}.milestone span{font-size:9px;font-weight:900;color:#8993a7}
+.milestone.unlocked{background:#f3efff;border-color:#cfc1ff}.milestone.unlocked b,.milestone.unlocked span{color:#6844c4}
+html[data-theme="dark"] .timeTypeGrid>label{background:#19223d;border-color:#354466;color:#e4e9fb}
+html[data-theme="dark"] .activityDay{background:#26304b;border-color:#394765}
+html[data-theme="dark"] .activityDay.active{background:#9a79ff;border-color:#9a79ff}
+html[data-theme="dark"] .activityLegend{color:#aab5d0}
+html[data-theme="dark"] .activityLegend i{background:#26304b}
+html[data-theme="dark"] .activityLegend i.active{background:#9a79ff}
+html[data-theme="dark"] .milestone{background:#19223d;border-color:#354466}
+html[data-theme="dark"] .milestone b{color:#edf0ff}
+html[data-theme="dark"] .milestone small,html[data-theme="dark"] .milestone span{color:#aab5d0}
+html[data-theme="dark"] .milestone.unlocked{background:#2b2452;border-color:#6955a7}
+html[data-theme="dark"] .milestone.unlocked b,html[data-theme="dark"] .milestone.unlocked span{color:#d3c5ff}
+@media(max-width:560px){.timeTypeGrid{grid-template-columns:1fr}.timeTypeGrid>label{display:flex!important;align-items:center;justify-content:space-between;gap:10px}.timeTypeGrid .input{width:110px!important;margin:0!important}.milestoneGrid{grid-template-columns:1fr 1fr}}
