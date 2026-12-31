@@ -12,7 +12,7 @@ export default function UploadPanel() {
  return <section className="panel"><h2>Upload a resource</h2>
  <label htmlFor="chapter">Chapter</label><select className="input" id="chapter" value={chapter} onChange={e=>setChapter(e.target.value)}>{["Not assigned","Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and its Compounds","Life Processes","Control and Coordination","How do Organisms Reproduce?","Heredity","Light – Reflection and Refraction","The Human Eye and the Colourful World","Electricity","Magnetic Effects of Electric Current","Our Environment"].map(x=><option key={x}>{x}</option>)}</select>
  <label htmlFor="resource">PDF or Word document (max 25 MB)</label><input className="input" id="resource" type="file" accept="application/pdf,.pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={e=>setFile(e.target.files?.[0]??null)}/>
- <button className="btn" onClick={upload} disabled={!file||busy}>{busy?"Uploading…":"Upload PDF"}</button>
+ <button className="btn" onClick={upload} disabled={!file||busy}>{busy?"Uploading…":"Upload resource"}</button>
  {message&&<p className="notice" role="status">{message}</p>}
  {resourceId&&<div className="actionRow"><button className="btn" onClick={extract} disabled={extracting}>{extracting?"Extracting…":"Extract questions from this source"}</button><p className="muted"><small>Extraction uses only this PDF. Every draft needs checking.</small></p></div>}
  {questions.length>0&&<div className="questionDrafts"><h3>Source review · {verified} verified / {questions.length}</h3><p className="muted"><small>Compare exact wording, options and page number with the PDF. Verify only if it matches. Reject incomplete or invented drafts.</small></p>
