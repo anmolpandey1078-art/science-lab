@@ -6,11 +6,9 @@ export const runtime = "nodejs";
 export async function GET() {
   try {
     const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Sign in to view synced attempts." }, { status: 401 });
     const { data, error } = await supabase.from("test_attempts")
       .select("id,question_count,answered_count,results,created_at")
-      .eq("owner_id", user.id).order("created_at", { ascending: false }).limit(20);
+      .order("created_at", { ascending: false }).limit(20);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     return NextResponse.json({ attempts: (data ?? []).map((a: any) => ({
       date: a.created_at, count: a.question_count, answered: a.answered_count,
@@ -24,8 +22,6 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Sign in to save attempts." }, { status: 401 });
     const body = await req.json();
     const count = Number(body.count), answered = Number(body.answered);
     const results = Array.isArray(body.results) ? body.results.slice(0, 100) : [];
@@ -42,7 +38,7 @@ export async function POST(req: Request) {
       question: String(r.question || "Question").slice(0, 2000)
     }));
     const { error } = await supabase.from("test_attempts").insert({
-      owner_id: user.id, question_count: count, answered_count: answered, results: safeResults
+      question_count: count, answered_count: answered, results: safeResults
     });
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     return NextResponse.json({ saved: true });
@@ -54,9 +50,7 @@ export async function POST(req: Request) {
 export async function DELETE() {
   try {
     const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Sign in to clear synced attempts." }, { status: 401 });
-    const { error } = await supabase.from("test_attempts").delete().eq("owner_id", user.id);
+    const { error } = await supabase.from("test_attempts").delete();
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     return NextResponse.json({ cleared: true });
   } catch (e: any) {
