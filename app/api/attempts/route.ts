@@ -8,7 +8,7 @@ export async function GET() {
     const supabase = await createClient();
     const { data, error } = await supabase.from("test_attempts")
       .select("id,question_count,answered_count,results,created_at")
-      .order("created_at", { ascending: false }).limit(20);
+      .order("created_at", { ascending: false }).limit(400);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     return NextResponse.json({ attempts: (data ?? []).map((a: any) => ({
       date: a.created_at, count: a.question_count, answered: a.answered_count,
