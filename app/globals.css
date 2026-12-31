@@ -15,3 +15,5 @@
 .historyBlock{border-top:1px solid #e7eaf0;margin-top:22px;padding-top:16px}.timerReadout{display:inline-block;padding:9px 13px;border-radius:10px;background:#edf2ff;color:#263f91;font-weight:800;font-variant-numeric:tabular-nums}
 
 .metaEdit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.metaEdit .input{width:92px;margin:0;padding:8px}
+
+.statsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.statsGrid .tile{display:flex;flex-direction:column;gap:6px}.statsGrid .tile b{font-size:1.6rem}.statsGrid .tile small{color:var(--muted,#64748b)}@media(max-width:560px){.statsGrid{grid-template-columns:1fr 1fr}.statsGrid .tile:last-child{grid-column:1/-1}}
