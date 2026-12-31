@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("study-lab-theme");
-    const useDark = saved === "dark";
+    const saved = window.localStorage.getItem("study-lab-theme-v2");
+    const useDark = saved !== "light";
     setDark(useDark);
     document.documentElement.dataset.theme = useDark ? "dark" : "light";
   }, []);
@@ -16,7 +16,7 @@ export default function ThemeToggle() {
     const next = !dark;
     setDark(next);
     document.documentElement.dataset.theme = next ? "dark" : "light";
-    window.localStorage.setItem("study-lab-theme", next ? "dark" : "light");
+    window.localStorage.setItem("study-lab-theme-v2", next ? "dark" : "light");
   }
 
   return (
