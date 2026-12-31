@@ -12,22 +12,20 @@ A mobile-first, multi-subject study workspace inspired by interactive exam-pract
 - Generate full-coverage tests from every verified question in the selected sources by default; shorter tests are optional. No outside or newly invented questions are added to a test.
 - Write and submit answers in the test interface.
 - Optional timed tests and per-question mark-for-review controls.
-- Keep the latest 20 evaluated attempts in local browser history (on that device only).
-- Show a mastery overview and a local spaced-revision queue: weak responses return after 1 day, partial responses after 2 days, and strong responses after 7 days.
+- Keep the latest 20 evaluated attempts in account-synced history, with a local browser backup.
+- Show a mastery overview and a spaced-revision queue across signed-in devices: weak responses return after 1 day, partial responses after 2 days, and strong responses after 7 days.
 - Delete uploaded source documents and their extracted questions from the library.
 - Evaluate answers using only the extracted text of the uploaded sources that supplied the test questions.
 - Award marks when the source specifies marks; otherwise provide qualitative feedback without inventing a score.
 
 ## Important limitations
-- Scanned/image-only PDFs need OCR, not implemented yet.
 - Scanned/image-only PDFs still need OCR; selectable-text PDFs and DOCX files are supported.
-- Attempt history is stored locally in the browser, not synced across devices or accounts.
-- The mastery overview and revision queue are local to this browser/device; they are not synced between devices.
+- Attempt history and the revision queue sync across signed-in devices using the private `test_attempts` table. A local browser backup is also kept.
 - Extraction and evaluation are AI-assisted and can make mistakes. Verify every question against its source. Feedback is not an official CBSE marking scheme.
 
 ## Supabase setup
 1. Create a Supabase project.
-2. Run the complete `schema.sql` in the Supabase SQL editor. It creates the resource/question tables, private storage bucket, and owner-scoped database/storage policies.
+2. Run the complete `schema.sql` in the Supabase SQL editor. It creates the resource/question/attempt tables, private storage bucket, and owner-scoped database/storage policies.
 3. In Supabase Authentication → Providers, enable Email. Configure the site URL and allowed redirect URLs for your deployed domain and localhost during development.
 4. Create an account from the Study Lab sign-in page. Each account can access only its own uploaded documents and questions.
 5. Older prototype resources without an `owner_id` will not appear under the secure policies; re-upload those source files after signing in.
