@@ -12,11 +12,13 @@ A Next.js starter for uploading your own study PDFs and extracting question draf
 - Question-by-question verification/rejection against the original PDF.
 - Test generation draws only from questions explicitly marked `verified` for the selected resource.
 - In-session answer writing and answer-sheet submission for generated tests.
+- AI evaluation of submitted answers using the uploaded PDF text as the exclusive reference, with marks where source marks are known and qualitative feedback otherwise.
 
 ## Not implemented yet
 - OCR for scanned/image-only PDFs.
 - Editing/correcting extracted question wording and page references.
-- Persistent test sessions, timed tests, automatic marking and feedback.
+- Persistent test sessions, timed tests, saved progress and mastery analytics.
+- OCR for scanned/image-only PDFs and support for Word documents.
 - Progress/mastery analytics and account sign-in.
 
 AI extraction can omit, misread or merge content. Review every draft against its original PDF. Do not treat extracted drafts as verified.
