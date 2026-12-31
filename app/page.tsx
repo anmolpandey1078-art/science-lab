@@ -1,4 +1,5 @@
 import UploadPanel from "./UploadPanel";
+import ThemeToggle from "./ThemeToggle";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function Home() {
@@ -16,7 +17,7 @@ export default async function Home() {
         <a className="brand brandLink" href="#"><span className="brandMark">✳</span> Study Lab</a>
         <nav className="topNav" aria-label="Main navigation">
           <a href="#how-it-works">How it works</a><a href="#library">My library</a>
-          <a className="navCta" href="#workspace">Open workspace <span>↗</span></a>
+          <a className="navCta" href="#workspace">Open workspace <span>↗</span></a><ThemeToggle />
         </nav>
       </header>
       <section className="hero">
