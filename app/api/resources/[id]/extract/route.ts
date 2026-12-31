@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
-import pdf from "pdf-parse";
+import pdf from "pdf-parse";\nimport mammoth from "mammoth";
 import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -17,14 +17,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     if (downloadError || !blob) return NextResponse.json({error:downloadError?.message || "Could not read PDF."},{status:500});
     const parsed = await pdf(Buffer.from(await blob.arrayBuffer()));
     const sourceText = parsed.text.trim().slice(0,90000);
-    if (sourceText.length < 80) return NextResponse.json({error:"This PDF has no usable selectable text. Scanned PDFs need OCR, which is not enabled yet."},{status:422});
+    if (sourceText.length < 80) return NextResponse.json({error:"This document has no usable selectable text. Scanned PDFs need OCR, which is not enabled yet."},{status:422});
     const openai = new OpenAI({apiKey:process.env.OPENAI_API_KEY});
     const completion = await openai.chat.completions.create({
       model: process.env.OPENAI_MODEL || "gpt-4o-mini",
       response_format:{type:"json_object"},
       messages:[
         {role:"system",content:"You extract questions from a supplied educational PDF. Use ONLY the supplied text. Do not invent, complete, paraphrase, or add questions. Preserve each question's wording and options as faithfully as possible. Ignore headings, examples that are not questions, answers, and explanations. Return JSON with a questions array. Each item has exact_text, question_type, marks, source_page. source_page may be null when not clear. Keep marks null if absent. Do not include answers."},
-        {role:"user",content:"Extract all clearly identifiable questions from this PDF text. Return {questions:[...]}.\n\n"+sourceText}
+        {role:"user",content:"Extract all clearly identifiable questions from this document text. Return {questions:[...]}.\n\n"+sourceText}
       ],
       temperature:0
     });
