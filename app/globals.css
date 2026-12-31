@@ -46,13 +46,13 @@ body{background:#f7f8fc;color:#17233f;font-family:Inter,ui-sans-serif,system-ui,
 .scribble{position:absolute;bottom:-10px;left:12px;color:#65749b;font-size:10px;font-weight:800;letter-spacing:.4px;transform:rotate(-4deg)}.scribble span{color:#e59b2c;padding:0 4px}
 .heroStamp{position:absolute;right:25px;top:20px;display:flex;align-items:center;gap:7px;color:#5b6a8d}.heroStamp b{font-size:22px;color:#314d9e}.heroStamp span{font-size:8px;line-height:1.2;text-transform:uppercase;letter-spacing:1px;font-weight:900}
 .quickStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 60px}.quickStrip>div{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid #e0e5ef;border-radius:14px;background:#fff}
-.quickIcon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:19px;font-weight:900}.blueIcon{background:#e9efff;color:#3454b4}.yellowIcon{background:#fff3d7;color:#a16b0c}.pinkIcon{background:#ffeaf0;color:#b94e72}
+.quickIcon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:19px;font-weight:900}.blueIcon{background:#e9efff;color:#3454b4}.yellowIcon{background:#fff3d7;color:#a16b0c}.pinkIcon{background:#b83268;color:#fff}
 .quickStrip b,.quickStrip small{display:block}.quickStrip b{font-size:12px}.quickStrip small{margin-top:4px;font-size:10px;color:#7a8498}
 .sectionBlock{margin:0 0 52px}.sectionHeading,.librarySummaryTitle,.workspaceIntro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .sectionHeading h2,.workspaceIntro h2,.librarySummary h2{font-size:30px;letter-spacing:-1.2px;margin:8px 0 0}.sectionHeading h2 span,.workspaceIntro h2 span{color:#3454b4}
 .sectionHeading>p{max-width:340px;margin:0;color:#748097;font-size:12px;line-height:1.65}
 .stepsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:23px}.stepCard{position:relative;min-height:205px;padding:22px;border:1.5px solid #17233f;border-radius:16px;box-shadow:0 5px 0 #17233f;overflow:hidden}
-.stepBlue{background:#eaf0ff}.stepYellow{background:#fff5d9}.stepPink{background:#ffedf2}.stepNumber{position:absolute;top:18px;right:19px;font-size:11px;font-weight:900;color:#7885a5}
+.stepBlue{background:#eaf0ff}.stepYellow{background:#fff5d9}.stepPink{background:#c43d73;color:#fff}.stepNumber{position:absolute;top:18px;right:19px;font-size:11px;font-weight:900;color:#7885a5}
 .stepEmoji{display:grid;place-items:center;width:46px;height:46px;border:1px solid #17233f;border-radius:13px;background:#fff;font-size:23px}.stepCard h3{font-size:17px;margin:17px 0 7px;letter-spacing:-.4px}.stepCard p{max-width:280px;margin:0;color:#64718b;font-size:11px;line-height:1.65}
 .stepFoot{display:inline-block;margin-top:17px;font-size:8px;letter-spacing:1.5px;font-weight:900;color:#52628a}
 .workspaceIntro{margin:0 0 17px;padding:25px 28px;border-radius:17px;background:#172746;color:#fff}.workspaceIntro .sectionKicker{color:#c0d0ff}.workspaceIntro h2{font-size:27px}.workspaceIntro h2 span{color:#ffcf58}.workspaceIntro p{font-size:11px;color:#c1cadd;margin:7px 0 0}.compactCta{padding:12px 15px;background:#ffcf58;white-space:nowrap}
