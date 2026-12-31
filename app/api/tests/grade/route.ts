@@ -11,7 +11,9 @@ export async function POST(req:Request){
   const answers=Array.isArray(body.answers)?body.answers:[];
   if(!resourceIds.length||resourceIds.length>50||!answers.length||answers.length>100)return NextResponse.json({error:"Selected sources and submitted answers are required."},{status:400});
   const supabase=await createClient();
-  const {data:resources,error:resourceError}=await supabase.from("resources").select("id,file_name,source_text").in("id",resourceIds);
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user)return NextResponse.json({error:"Sign in to evaluate tests."},{status:401});
+  const {data:resources,error:resourceError}=await supabase.from("resources").select("id,file_name,source_text").in("id",resourceIds).eq("owner_id",user.id);
   if(resourceError)return NextResponse.json({error:resourceError.message},{status:500});
   if(!resources?.length||resources.some(r=>!r.source_text))return NextResponse.json({error:"Source text is unavailable for one or more selected documents. Re-extract those documents."},{status:422});
   const ids=answers.map((a:any)=>a.id).filter((x:any)=>typeof x==="string");
