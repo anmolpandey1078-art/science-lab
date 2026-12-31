@@ -11,14 +11,17 @@ A mobile-first, multi-subject study workspace inspired by interactive exam-pract
 - Correct extracted question wording, then verify or reject it against the original document.
 - Generate full-coverage tests from every verified question in the selected sources by default; shorter tests are optional. No outside or newly invented questions are added to a test.
 - Write and submit answers in the test interface.
+- Optional timed tests and per-question mark-for-review controls.
+- Keep the latest 20 evaluated attempts in local browser history (on that device only).
+- Delete uploaded source documents and their extracted questions from the library.
 - Evaluate answers using only the extracted text of the uploaded sources that supplied the test questions.
 - Award marks when the source specifies marks; otherwise provide qualitative feedback without inventing a score.
 
 ## Important limitations
 - Scanned/image-only PDFs need OCR, not implemented yet.
 - Source page and marks metadata cannot yet be edited in the review screen; question wording can be corrected.
-- Test attempts and mastery history are not yet saved across sessions.
-- No timed mode, topic coverage dashboard, or spaced-revision scheduler yet.
+- Attempt history is stored locally in the browser, not synced across devices or accounts.
+- No topic coverage dashboard or spaced-revision scheduler yet.
 - Extraction and evaluation are AI-assisted and can make mistakes. Verify every question against its source. Feedback is not an official CBSE marking scheme.
 
 ## Supabase setup
