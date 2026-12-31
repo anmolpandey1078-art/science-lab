@@ -1,6 +1,6 @@
 # Study Lab — source-only mastery practice
 
-A mobile-first study workspace. Upload your own PDFs and Word documents, review extracted questions, build tests only from approved source questions, write answers, and receive source-grounded feedback.
+A mobile-first, multi-subject study workspace inspired by interactive exam-practice sites. Upload your own PDFs and Word documents, review extracted questions, build tests only from approved source questions, write answers, and receive source-grounded feedback.
 
 ## Implemented in the repository
 - Upload PDF and Word (.docx) study documents (25 MB each).
