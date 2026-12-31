@@ -70,3 +70,67 @@ body{background:#f7f8fc;color:#17233f;font-family:Inter,ui-sans-serif,system-ui,
 .hero{grid-template-columns:1fr;gap:4px;padding:29px 22px 35px;min-height:0}.hero h1{font-size:48px;letter-spacing:-2.7px;margin-top:19px}.heroLead{font-size:13px}.heroVisual{min-height:310px;margin-top:10px}.previewCard{max-width:340px}.noteTop{left:0;top:0}.noteBottom{right:0;bottom:0}.heroStamp{top:13px;right:14px}.scribble{bottom:-13px;left:4px}
 .quickStrip{grid-template-columns:1fr;gap:8px;margin:20px 0 43px}.quickStrip>div{padding:12px 14px}.sectionHeading,.workspaceIntro{align-items:flex-start;flex-direction:column}.sectionHeading h2,.workspaceIntro h2{font-size:26px}.sectionHeading>p{max-width:none}.stepsGrid{grid-template-columns:1fr;gap:12px}.stepCard{min-height:175px}.workspaceIntro{padding:21px}.compactCta{align-self:flex-start}.librarySummary{padding:19px 16px}.libraryChips{grid-template-columns:1fr}.emptyLibrary{align-items:flex-start;flex-wrap:wrap}.emptyLibrary a{margin-left:48px}.workspaceWrap>.panel{padding:17px 14px}.siteFooter{flex-wrap:wrap}.siteFooter>span{order:3;width:100%}}
 @media(min-width:761px) and (max-width:980px){.hero{padding:36px 30px;grid-template-columns:1fr 1fr}.hero h1{font-size:52px}.previewCard{padding:17px}.topNav{gap:14px}}
+
+/* Interactive workspace polish */
+.workspaceWrap>.panel{background:#fff;color:#1d2b4a}
+.workspaceWrap>.panel>h2{font-size:25px;font-weight:850;letter-spacing:-.8px}
+.workspaceWrap>.panel>h2:before{content:"✦";display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:10px;background:#fff2cf;color:#a66c0b;font-size:18px;vertical-align:middle}
+.workspaceWrap .muted{color:#77839a;line-height:1.55}
+.workspaceWrap label{display:block;margin:17px 0 7px;color:#344260;font-size:12px;font-weight:800}
+.workspaceWrap .input{width:100%;min-height:43px;padding:10px 12px;background:#fbfcff;color:#1c2947;font-size:13px;transition:border-color .16s,box-shadow .16s}
+.workspaceWrap .input:focus{outline:none;border-color:#526fd0;box-shadow:0 0 0 3px #526fd01c}
+.workspaceWrap input[type=file].input{padding:9px;background:#f7f9ff;border:1.5px dashed #b8c5e5;cursor:pointer}
+.workspaceWrap input[type=file]::file-selector-button{margin-right:12px;padding:8px 12px;border:0;border-radius:8px;background:#e8edff;color:#314d9e;font-weight:800;cursor:pointer}
+.workspaceWrap .btn{min-height:43px;margin-top:14px;padding:11px 17px;background:#29499f;color:#fff;font-weight:850;box-shadow:0 3px 0 #1b306f;transition:transform .15s,box-shadow .15s,background .15s}
+.workspaceWrap .btn:hover:not(:disabled){background:#365cbd;transform:translateY(1px);box-shadow:0 2px 0 #1b306f}
+.workspaceWrap .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.libraryBlock,.questionDrafts,.testBuilder,.historyBlock,.evaluationResults{margin-top:24px;padding:19px;border:1px solid #e5e9f2;border-radius:15px;background:#fbfcff}
+.workspaceWrap h3{font-size:17px;font-weight:850;letter-spacing:-.35px;color:#203052;margin:0 0 8px}
+.sourceChecks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+.sourceCheck{display:flex!important;align-items:flex-start;gap:10px;margin:0!important;padding:12px;border:1px solid #e5e9f2;border-radius:11px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.sourceCheck:has(input:checked){border-color:#8ca1e8;background:#f1f4ff}
+.sourceCheck input{margin-top:3px;accent-color:#3454b4}
+.sourceCheck span{min-width:0;flex:1}
+.sourceCheck b,.sourceCheck small{display:block;overflow-wrap:anywhere}
+.sourceCheck b{font-size:11px;color:#283957}.sourceCheck small{margin:4px 0 8px;color:#8791a4;font-size:9px;font-weight:500}
+.smallBtn{min-height:32px;padding:7px 11px;border:1px solid #b8c6ee;border-radius:8px;background:#edf1ff;color:#314d9e;font-size:10px;font-weight:850;cursor:pointer;transition:background .15s,transform .15s}
+.smallBtn:hover{background:#dfe7ff;transform:translateY(-1px)}
+.smallBtn.secondary{border-color:#e1e5ee;background:#f5f6f9;color:#65718a}
+.smallBtn.secondary:hover{background:#e9edf4}
+.questionDraft{margin-top:12px;padding:16px;border:1px solid #e4e8f0;border-radius:12px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.questionDraft:hover{border-color:#c7d2f1;box-shadow:0 4px 14px #253d7510}
+.questionDraft> b{color:#3454b4;font-size:12px}
+.questionDraft .answerBox{display:block;min-height:100px;margin:10px 0;resize:vertical;line-height:1.6}
+.questionDraft .muted{margin:8px 0}
+.metaEdit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.metaEdit .input{width:100px;min-height:34px;padding:7px 9px;font-size:11px}
+.actionRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.testBuilder{background:#f2f5ff;border-color:#dce4ff}
+.testBuilder .input{max-width:440px}
+.timerReadout{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:10px;background:#fff1dc;color:#9b5b00;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
+.timerReadout:before{content:"◷";font-size:17px}
+.evaluationResults{background:#f3faf6;border-color:#d9eee2}
+.evaluationResults .questionDraft{border-left:3px solid #5ba77d}
+.statsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+.statsGrid .tile{padding:16px;border:1px solid #e2e8f5;border-radius:12px;background:#fff;box-shadow:0 3px 10px #1d31510a}
+.statsGrid .tile b{display:block;color:#304fa7;font-size:27px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
+.statsGrid .tile small{display:block;margin-top:7px;color:#7d899e;font-size:10px}
+.workspaceWrap .list{padding-left:19px;color:#344260}
+.workspaceWrap .list li{margin:10px 0;padding-left:3px;line-height:1.5}
+.workspaceWrap .notice{padding:12px 14px;border:1px solid #dce5ff;border-radius:11px;background:#f1f5ff;color:#314d87;font-size:12px;line-height:1.55}
+.workspaceWrap .notice[role=status]{animation:noticeIn .22s ease-out}
+@keyframes noticeIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.workspaceWrap button:focus-visible,.workspaceWrap a:focus-visible{outline:3px solid #8ca4f2;outline-offset:3px}
+@media(max-width:760px){
+ .workspaceWrap>.panel{padding:18px 13px}
+ .workspaceWrap>.panel>h2{font-size:21px}
+ .libraryBlock,.questionDrafts,.testBuilder,.historyBlock,.evaluationResults{padding:13px;margin-top:18px}
+ .sourceChecks{grid-template-columns:1fr}
+ .statsGrid{gap:6px}
+ .statsGrid .tile{padding:11px 8px}
+ .statsGrid .tile b{font-size:22px}
+ .statsGrid .tile small{font-size:9px;line-height:1.3}
+ .metaEdit .input{flex:1;min-width:75px;width:auto}
+ .metaEdit .smallBtn{width:100%}
+ .questionDraft{padding:12px}
+}
