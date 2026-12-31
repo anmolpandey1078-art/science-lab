@@ -1,43 +1,41 @@
-# Science Lab — starter project
+# Science Lab — Class 10 source-based practice
 
-A mobile-friendly Next.js foundation for a private, source-grounded Class 10 Science practice site.
+A Next.js starter for uploading your own study PDFs and extracting question drafts strictly from those resources.
 
-## What works in this starter
-- Next.js app shell and mobile-friendly dashboard
-- Chapter selector and PDF upload UI
-- Server-side upload endpoint
-- Supabase Storage upload and resource metadata record
-- Resource list from the database
+## Implemented
+- Mobile-friendly dashboard and chapter selector.
+- PDF upload to the private Supabase Storage bucket.
+- Resource metadata saved in Supabase.
+- Server-side PDF text extraction using pdf-parse.
+- AI-assisted question extraction using OpenAI, with source-page and marks fields where identifiable.
+- Extracted questions are stored as `needs_review` drafts and shown in the interface.
 
-## What is not implemented yet
-- User sign-in and owner-specific access policies
-- AI PDF extraction and exact-question verification
-- Test generation and timed test runner
-- CBSE marking-scheme generation and written-answer evaluation
-- Progress and mastery analytics
+## Not implemented yet
+- OCR for scanned/image-only PDFs.
+- A question-by-question verification and correction screen.
+- Test assembly, timed test-taking, answer submission and marking.
+- Progress/mastery analytics and account sign-in.
 
-These are intentionally not represented as working features. Exact transcription must be checked against the original PDF before a question is considered verified.
+AI extraction can omit, misread or merge content. Review every draft against its original PDF. Do not treat extracted drafts as verified.
+
+## Required environment variables
+Set these in Vercel Project Settings → Environment Variables (and locally in `.env.local`):
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
+```
+
+Never commit real keys. Keep the OpenAI key server-side.
 
 ## Setup
 1. Create a Supabase project.
-2. In Supabase SQL Editor, run `supabase/schema.sql`.
-3. Copy `.env.example` to `.env.local` and fill in the Supabase URL and anon key.
-4. Install Node.js 20 or newer.
-5. Run `npm install`, then `npm run dev`.
-6. Open http://localhost:3000.
+2. Run the repository's `schema.sql` in Supabase SQL Editor.
+3. Add the environment variables above.
+4. Install Node.js 20+, then run `npm install` and `npm run dev`.
+5. Open http://localhost:3000.
 
-## Deployment
-Deploy the repository to Vercel and configure the same environment variables. Do not commit `.env.local`.
-
-## Security before real/private use
-This starter is not ready for public multi-user deployment. Add Supabase Auth, an `owner_id` column, owner-based RLS policies and private storage policies before uploading valuable private resources. Keep all service-role and OpenAI keys server-side.
-
-## Planned AI extraction contract
-The next API route should:
-- Fetch only the selected uploaded PDF from the private storage bucket.
-- Send that file to the OpenAI API for extraction.
-- Request verbatim question text, answer options, subparts, marks and page references.
-- Return uncertain or incomplete extraction as `needs_review`.
-- Never create questions from outside sources.
-- Keep generated variants in a separate table and disabled by default.
-- Require source verification before test inclusion.
+## Security
+This remains a single-user prototype, not a public multi-user product. Before public deployment, implement Supabase Auth, owner-scoped row-level security and private storage policies. Review the prototype policies in `schema.sql` before using sensitive or valuable material.
