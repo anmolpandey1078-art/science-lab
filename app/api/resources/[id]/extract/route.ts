@@ -10,7 +10,9 @@ export async function POST(_req:Request,{params}:{params:Promise<{id:string}>}){
   if(!process.env.OPENAI_API_KEY)return NextResponse.json({error:"OPENAI_API_KEY is missing from the deployment environment."},{status:503});
   const {id}=await params;
   const supabase=await createClient();
-  const {data:resource,error}=await supabase.from("resources").select("id,file_name,storage_path").eq("id",id).single();
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user)return NextResponse.json({error:"Sign in to process your sources."},{status:401});
+  const {data:resource,error}=await supabase.from("resources").select("id,file_name,storage_path").eq("id",id).eq("owner_id",user.id).single();
   if(error||!resource)return NextResponse.json({error:"Resource not found."},{status:404});
   const {data:blob,error:downloadError}=await supabase.storage.from("science-resources").download(resource.storage_path);
   if(downloadError||!blob)return NextResponse.json({error:downloadError?.message||"Could not read source document."},{status:500});
@@ -30,11 +32,14 @@ export async function POST(_req:Request,{params}:{params:Promise<{id:string}>}){
    ]
   });
   const result=JSON.parse(completion.choices[0]?.message?.content||"{}");
-  const rows=(Array.isArray(result.questions)?result.questions:[]).filter((q:any)=>typeof q.exact_text==="string"&&q.exact_text.trim()).map((q:any)=>({
+  const {data:existing}=await supabase.from("questions").select("exact_text").eq("resource_id",id).eq("extraction_status","verified");
+  const already=new Set((existing??[]).map(q=>q.exact_text.trim().toLowerCase().replace(/\\s+/g," ")));
+  const rows=(Array.isArray(result.questions)?result.questions:[]).filter((q:any)=>typeof q.exact_text==="string"&&q.exact_text.trim()&&!already.has(q.exact_text.trim().toLowerCase().replace(/\\s+/g," "))).map((q:any)=>({
    resource_id:id,source_page:Number.isInteger(q.source_page)?q.source_page:null,exact_text:q.exact_text.trim(),
    question_type:typeof q.question_type==="string"?q.question_type:null,marks:Number.isInteger(q.marks)?q.marks:null,extraction_status:"needs_review"
   }));
-  if(!rows.length)return NextResponse.json({error:"No questions could be reliably identified in this document."},{status:422});
+  if(!rows.length){await supabase.from("resources").update({status:"needs_review",source_text:sourceText}).eq("id",id);return NextResponse.json({count:0,questions:[],message:"No new questions found. Previously verified questions were preserved."});}
+  await supabase.from("questions").delete().eq("resource_id",id).eq("extraction_status","needs_review");
   const {data:inserted,error:insertError}=await supabase.from("questions").insert(rows).select("id,exact_text,source_page,marks,question_type,extraction_status");
   if(insertError)return NextResponse.json({error:insertError.message},{status:500});
   const {error:updateError}=await supabase.from("resources").update({status:"needs_review",source_text:sourceText}).eq("id",id);
