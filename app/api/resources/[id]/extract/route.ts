@@ -33,8 +33,8 @@ export async function POST(_req:Request,{params}:{params:Promise<{id:string}>}){
   });
   const result=JSON.parse(completion.choices[0]?.message?.content||"{}");
   const {data:existing}=await supabase.from("questions").select("exact_text").eq("resource_id",id).eq("extraction_status","verified");
-  const already=new Set((existing??[]).map(q=>q.exact_text.trim().toLowerCase().replace(/\\s+/g," ")));
-  const rows=(Array.isArray(result.questions)?result.questions:[]).filter((q:any)=>typeof q.exact_text==="string"&&q.exact_text.trim()&&!already.has(q.exact_text.trim().toLowerCase().replace(/\\s+/g," "))).map((q:any)=>({
+  const already=new Set((existing??[]).map(q=>q.exact_text.trim().toLowerCase().replace(/\s+/g," ")));
+  const rows=(Array.isArray(result.questions)?result.questions:[]).filter((q:any)=>typeof q.exact_text==="string"&&q.exact_text.trim()&&!already.has(q.exact_text.trim().toLowerCase().replace(/\s+/g," "))).map((q:any)=>({
    resource_id:id,source_page:Number.isInteger(q.source_page)?q.source_page:null,exact_text:q.exact_text.trim(),
    question_type:typeof q.question_type==="string"?q.question_type:null,marks:Number.isInteger(q.marks)?q.marks:null,extraction_status:"needs_review"
   }));
