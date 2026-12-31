@@ -264,7 +264,7 @@ html[data-theme="dark"] .quickStrip>div,html[data-theme="dark"] .stepCard,html[d
 @media(prefers-reduced-motion:reduce){.hero,.previewCard,.floatingNote,.quickStrip>div,.stepCard,.librarySummary,.workspaceWrap>.panel,.libraryBlock,.questionDrafts,.testBuilder,.historyBlock,.evaluationResults{transition:none!important}}
 
 
-/* Stronger colour contrast and readable type in the light theme */
+/* Richer, clearer colour contrast in the light theme */
 .hero{background:#c5d2fa}
 .visualGlow{background:#aebff0}
 .blueIcon{background:#aebff0;color:#203e91}
@@ -277,38 +277,3 @@ html[data-theme="dark"] .quickStrip>div,html[data-theme="dark"] .stepCard,html[d
 .previewPill{background:#ccebd9;color:#145b3b}
 .previewQuestion{background:#e8edfa}
 .quickStrip>div{border-color:#cbd5ea}
-.stepCard p{color:#394967;font-size:13px}
-.stepNumber{color:#43557f;font-size:13px}
-.stepFoot{color:#344a7c;font-size:10px;letter-spacing:1.2px}
-.eyebrow,.sectionKicker{font-size:12px}
-.heroLead{font-size:17px}
-.trustLine{font-size:12px}
-.previewPill{font-size:11px}
-.previewSub,.previewBottom{font-size:12px}
-.previewQuestion small{font-size:11px}
-.previewQuestion b{font-size:15px}
-.previewAnswer{font-size:13px}
-.floatingNote b{font-size:12px}
-.floatingNote small{font-size:11px}
-.heroStamp span{font-size:10px}
-.quickStrip b{font-size:14px}
-.quickStrip small{font-size:12px}
-.sectionHeading>p{font-size:14px}
-.workspaceIntro p{font-size:13px}
-.libraryCount{font-size:12px}
-.emptyLibrary b{font-size:13px}
-.emptyLibrary small,.emptyLibrary a{font-size:12px}
-.libraryChip b{font-size:12px}
-.libraryChip small{font-size:11px}
-.fileStatus{font-size:10px}
-.librarySubjects{font-size:11px}
-.siteFooter>span,.siteFooter>a:last-child{font-size:12px}
-.publicNotice{font-size:11px}
-@media(max-width:760px){
- .heroLead{font-size:15px}
- .stepCard p{font-size:13px}
- .topNav{font-size:12px}
- .quickStrip b{font-size:14px}
- .quickStrip small{font-size:12px}
- .sectionHeading>p{font-size:13px}
-}
