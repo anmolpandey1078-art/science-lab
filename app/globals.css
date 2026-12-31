@@ -7,3 +7,5 @@
 .answerBox{min-height:105px;resize:vertical;font:inherit;line-height:1.5}
 
 .evaluationResults{margin-top:20px}.evaluationResults .questionDraft p{line-height:1.55}.questionDraft textarea{width:100%;box-sizing:border-box}
+
+.libraryBlock{border-top:1px solid #e7eaf0;margin-top:20px;padding-top:16px}.sourceChecks{display:grid;gap:8px;margin:12px 0 16px}.sourceCheck{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid #e3e7ef;border-radius:10px;cursor:pointer}.sourceCheck input{margin-top:4px}.sourceCheck span{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.sourceCheck small{color:#697386}
