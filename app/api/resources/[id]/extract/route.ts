@@ -41,10 +41,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       extraction_status:"needs_review"
     }));
     if (!rows.length) return NextResponse.json({error:"The extraction returned no usable question text."},{status:422});
-    const {error:insertError} = await supabase.from("questions").insert(rows);
+    const {data:inserted,error:insertError} = await supabase.from("questions").insert(rows).select("id,exact_text,source_page,marks,question_type,extraction_status");
     if (insertError) return NextResponse.json({error:insertError.message},{status:500});
     await supabase.from("resources").update({status:"needs_review"}).eq("id",id);
-    return NextResponse.json({count:rows.length,questions:rows});
+    return NextResponse.json({count:rows.length,questions:inserted ?? []});
   } catch (e:any) {
     return NextResponse.json({error:e.message || "Question extraction failed."},{status:500});
   }
