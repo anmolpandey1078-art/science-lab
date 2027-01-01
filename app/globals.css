@@ -503,3 +503,61 @@ html[data-theme="dark"] .mcqOption.incorrect{animation:mcqIncorrect .32s ease-ou
   html[data-theme="dark"] .noteBottom,
   html[data-theme="dark"] .mcqOption{animation:none!important}
 }
+
+
+/* Entrance motion: a calm, staggered reveal when Study Lab opens */
+@keyframes studyFadeUp {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes studyFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes studyPopIn {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(.965); }
+  70% { opacity: 1; transform: translate3d(0, -2px, 0) scale(1.008); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes studyFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-1deg); }
+}
+.siteTop { animation: studyFadeIn .55s ease-out both; }
+.heroCopy > * { animation: studyFadeUp .68s cubic-bezier(.2,.7,.2,1) both; }
+.heroCopy > :nth-child(1) { animation-delay: .12s; }
+.heroCopy > :nth-child(2) { animation-delay: .24s; }
+.heroCopy > :nth-child(3) { animation-delay: .36s; }
+.heroCopy > :nth-child(4) { animation-delay: .48s; }
+.heroCopy > :nth-child(5) { animation-delay: .60s; }
+.heroVisual { animation: studyPopIn .85s cubic-bezier(.2,.75,.25,1) .3s both; }
+.previewCard { animation: studyFloat 5.5s ease-in-out 1.4s infinite; }
+.floatingNote { animation: studyPopIn .65s cubic-bezier(.2,.75,.25,1) .8s both; }
+.noteBottom { animation-delay: 1s; }
+.heroStamp { animation: studyFadeIn .7s ease-out .9s both; }
+.quickStrip > div, .stepCard {
+  animation: studyFadeUp .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.quickStrip > div:nth-child(1), .stepCard:nth-child(1) { animation-delay: .55s; }
+.quickStrip > div:nth-child(2), .stepCard:nth-child(2) { animation-delay: .68s; }
+.quickStrip > div:nth-child(3), .stepCard:nth-child(3) { animation-delay: .81s; }
+.sectionHeading, .workspaceIntro, .librarySummary, .workspaceWrap, .siteFooter, .publicNotice {
+  animation: studyFadeUp .7s ease-out .65s both;
+}
+.stepCard, .quickStrip > div, .libraryChip, .panel, .tile, .primaryCta, .navCta, .btn, .smallBtn {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+}
+.stepCard:hover, .quickStrip > div:hover, .libraryChip:hover {
+  transform: translateY(-4px);
+}
+.primaryCta:active, .navCta:active, .btn:active, .smallBtn:active {
+  transform: translateY(2px) scale(.985);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
