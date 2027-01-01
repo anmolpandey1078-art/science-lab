@@ -561,3 +561,86 @@ html[data-theme="dark"] .mcqOption.incorrect{animation:mcqIncorrect .32s ease-ou
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Tactile micro-interactions: make every Study Lab action feel responsive */
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, .btn, .smallBtn, .primaryCta, .navCta, .mcqOption, .sourceCheck, .libraryChip, .stepCard, .quickStrip > div, .milestone, .activityDay) {
+    -webkit-tap-highlight-color: transparent;
+    transform-origin: center;
+    transition:
+      transform 180ms cubic-bezier(.2,.8,.2,1),
+      box-shadow 220ms cubic-bezier(.2,.8,.2,1),
+      border-color 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease,
+      filter 180ms ease;
+  }
+
+  :where(a, button, .btn, .smallBtn, .primaryCta, .navCta, .mcqOption, .sourceCheck, .libraryChip, .stepCard, .quickStrip > div, .milestone, .activityDay):active {
+    transform: translateY(1px) scale(.975);
+    filter: brightness(.96);
+    transition-duration: 75ms;
+  }
+
+  :where(button, .btn, .smallBtn, .primaryCta, .navCta):not(:disabled):hover {
+    filter: brightness(1.07);
+  }
+
+  :where(.btn, .smallBtn, .primaryCta, .navCta):focus-visible,
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 3px solid color-mix(in srgb, #8faaff 72%, transparent);
+    outline-offset: 3px;
+  }
+
+  .mcqOption {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .mcqOption:hover:not(.correct):not(.incorrect) {
+    transform: translateY(-2px);
+    border-color: #7189c6;
+    box-shadow: 0 7px 18px rgba(45, 69, 125, .16);
+  }
+  .mcqOption.selected:not(.correct):not(.incorrect) {
+    box-shadow: 0 0 0 3px rgba(112, 145, 220, .13), 0 5px 14px rgba(45, 69, 125, .12);
+  }
+  .mcqOption.correct {
+    animation: answerConfirm .42s cubic-bezier(.2,.8,.2,1);
+  }
+  .mcqOption.incorrect {
+    animation: answerNudge .3s ease-out;
+  }
+
+  .sourceCheck:hover, .libraryChip:hover, .milestone:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(25, 42, 82, .12);
+  }
+  .activityDay:hover { transform: scale(1.12); }
+  .workspaceWrap .input:focus, .workspaceWrap textarea:focus, .workspaceWrap select:focus {
+    transform: translateY(-1px);
+    transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+  .workspaceWrap .btn:not(:disabled):active,
+  .workspaceWrap button:not(:disabled):active {
+    box-shadow: 0 1px 0 rgba(5, 12, 28, .45);
+  }
+}
+
+@keyframes answerConfirm {
+  0% { transform: scale(.975); }
+  55% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+@keyframes answerNudge {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -3px 0; }
+  75% { translate: 3px 0; }
+}
+
+:where(button, .btn, .smallBtn, .primaryCta, .navCta):disabled {
+  cursor: not-allowed;
+  filter: saturate(.65);
+  opacity: .62;
+}
